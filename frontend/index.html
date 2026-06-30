@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Voice Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="assistant-panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Local voice control</p>
+                    <h1>AI Voice Assistant</h1>
+                </div>
+                <span class="status-pill" id="connectionStatus">Ready</span>
+            </div>
+
+            <div class="voice-stage" aria-live="polite">
+                <div class="orb" id="voiceOrb">
+                    <span class="mic-icon">MIC</span>
+                </div>
+                <p id="statusText">Tap listen and say a command.</p>
+            </div>
+
+            <div>
+                <div class="command-bar">
+                    <button class="primary-btn" id="listenButton" type="button" onclick="startListening()">
+                        Start Listening
+                    </button>
+                    <button class="ghost-btn" type="button" onclick="clearHistory()">Clear</button>
+                </div>
+
+                <div class="quick-actions" aria-label="Quick commands">
+                    <button type="button" onclick="fillCommand('open google')">Google</button>
+                    <button type="button" onclick="fillCommand('open youtube')">YouTube</button>
+                    <button type="button" onclick="fillCommand('time')">Time</button>
+                    <button type="button" onclick="fillCommand('date')">Date</button>
+                </div>
+            </div>
+        </section>
+
+        <aside class="inspector">
+            <section class="info-block">
+                <p class="label">Recognized</p>
+                <p id="transcript">Nothing yet.</p>
+            </section>
+
+            <section class="info-block">
+                <p class="label">Assistant response</p>
+                <p id="text">Waiting for a command.</p>
+            </section>
+
+            <section class="info-block history-block">
+                <div class="history-header">
+                    <p class="label">History</p>
+                    <span id="historyCount">0</span>
+                </div>
+                <ul id="historyList"></ul>
+            </section>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
